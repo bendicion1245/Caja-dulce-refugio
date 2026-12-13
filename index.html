@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Caja Dulce Refugio 2027</title>
+<style>
+:root{--bg:#f6f5f1;--card:#fff;--ink:#1f2328;--mut:#6b7280;--line:#d9d6cc;--calc:#eceae3;--acc:#1f5fbf;--accbg:#e6efff;--ok:#1d7a3e;--okbg:#e5f4ea;--warn:#9a5b00;--warnbg:#fff1d6;--lw:88px;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#16181c;--card:#1f2227;--ink:#eceef1;--mut:#9aa3ad;--line:#343a42;--calc:#2a2e34;--acc:#7fb0ff;--accbg:#1c2a44;--ok:#6fd08c;--okbg:#17301f;--warn:#ffc266;--warnbg:#3a2b10}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#16181c;--card:#1f2227;--ink:#eceef1;--mut:#9aa3ad;--line:#343a42;--calc:#2a2e34;--acc:#7fb0ff;--accbg:#1c2a44;--ok:#6fd08c;--okbg:#17301f;--warn:#ffc266;--warnbg:#3a2b10}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:780px;margin:0 auto;padding:10px 8px 40px}
+h1{font-size:20px;margin:6px 4px}
+.mh{font-size:22px;margin:12px 4px 2px}
+h2{font-size:16px;margin:0 0 6px}h2.sec{margin:14px 0 2px;color:var(--mut);font-size:13px;text-transform:uppercase;letter-spacing:.04em}
+.bar,.bar2{display:flex;gap:8px;align-items:center;margin:8px 0;flex-wrap:wrap}
+select,.btn,.tabs button{font:inherit;font-size:16px;padding:9px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.tabs{display:flex;gap:6px;flex:1}.tabs button{flex:1}.tabs button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.btn{cursor:pointer}#st{font-size:12px;color:var(--mut)}
+.banner{background:var(--warnbg);color:var(--warn);padding:10px;border-radius:10px;margin:8px 0}.banner .btn{margin:6px 6px 0 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px;margin:10px 0}
+.r3,.r4{display:grid;gap:6px;align-items:center;margin:6px 0;grid-template-columns:var(--lw) repeat(3,minmax(0,1fr))}
+.hd{font-size:12px;color:var(--mut);text-align:right}.hd>div:first-child{text-align:left}
+.lb{font-size:13px;line-height:1.2;font-weight:600}.lb small{display:block;font-weight:400;color:var(--mut);font-size:11px;margin-top:2px}
+.in{width:100%;min-width:0;font:inherit;font-size:16px;padding:8px 5px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);text-align:right}
+.in[data-k$=".f"],.in[data-k$=".t"]{text-align:left}
+.cc{background:var(--calc);border-radius:8px;padding:8px 6px;text-align:right;font-weight:600;min-height:38px;display:flex;justify-content:flex-end;align-items:center}
+.cc .in{display:none}.unl .ed span{display:none}.unl .ed .in{display:block;border:2px solid #d98a00}
+.cc.ovd{outline:2px solid #d98a00}.cc.ok{background:var(--okbg);color:var(--ok)}.cc.bad{background:var(--warnbg);color:var(--warn)}
+.st .cc{background:var(--accbg);color:var(--acc)}
+.gap{height:10px}
+.gr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:8px 0;padding-bottom:8px;border-bottom:1px dashed var(--line)}
+.gr .t{grid-column:2/4}
+.add{font:inherit;font-size:14px;margin:4px 0;padding:8px 12px;border:1px dashed var(--line);border-radius:10px;background:none;color:var(--acc);cursor:pointer}
+.foot{font-size:12px;color:var(--mut);margin:8px 4px}
+@media(min-width:640px){:root{--lw:110px}.gr{grid-template-columns:84px 1fr repeat(3,112px);border:0;padding:0;margin:6px 0}.gr .t{grid-column:auto}}
+
+:root{--bg:#eef1f5;--card:#fff;--ink:#1c2733;--mut:#5d6b7a;--line:#cfd8e3;--calc:#e8edf4;--acc:#1e3a5f;--accbg:#dce7f5;--nv:#1e3a5f;--ok:#17703a;--okbg:#e2f3e8;--warn:#8a5200;--warnbg:#fff0d1}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f151d;--card:#18212c;--ink:#e8edf3;--mut:#93a1b1;--line:#2c3846;--calc:#223043;--acc:#9cc2ff;--accbg:#1d2f4a;--nv:#12325a;--ok:#6fd08c;--okbg:#17301f;--warn:#ffc266;--warnbg:#3a2b10}}
+:root[data-theme="dark"]{--bg:#0f151d;--card:#18212c;--ink:#e8edf3;--mut:#93a1b1;--line:#2c3846;--calc:#223043;--acc:#9cc2ff;--accbg:#1d2f4a;--nv:#12325a;--ok:#6fd08c;--okbg:#17301f;--warn:#ffc266;--warnbg:#3a2b10}
+.wrap>h1{background:linear-gradient(135deg,var(--nv),#2c5282);color:#fff;padding:14px 16px;border-radius:12px;margin:0 0 8px;font-size:20px;letter-spacing:.02em}
+.wrap>h1 small{display:block;font-weight:400;font-size:12px;opacity:.85;margin-top:3px;letter-spacing:0}
+.mh{color:var(--acc)}.card{box-shadow:0 1px 3px rgba(20,40,70,.08)}
+.tabs button{font-size:14px;padding:9px 4px}.tabs button.on{background:var(--nv);border-color:var(--nv)}
+.btn.pri{background:var(--nv);color:#fff;border-color:var(--nv);width:100%;margin-top:8px}
+.fld{margin:8px 0}.fld label{display:block;font-size:12px;color:var(--mut);margin-bottom:3px}.fld.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}.in.l{text-align:left}
+.rl{display:flex;justify-content:space-between;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:13px}
+.rcp{border:2px solid var(--nv);border-radius:6px;padding:16px}
+.rh{display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid var(--nv);padding-bottom:10px;margin-bottom:8px;color:var(--acc)}.rn{text-align:right;font-weight:700}
+.rrow{display:flex;gap:10px;justify-content:space-between;padding:9px 0;border-bottom:1px dotted var(--line)}.rrow span{color:var(--mut)}.rrow b{text-align:right}
+.rtot{display:flex;justify-content:space-between;font-size:20px;padding:12px 0;color:var(--acc)}
+.sig{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:56px;font-size:12px;text-align:center}.sig div{border-top:1px solid var(--ink);padding-top:4px}
+#lockscr{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:20px}#lockscr[hidden]{display:none}
+.lbox{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;max-width:360px;width:100%;text-align:center;box-shadow:0 6px 24px rgba(20,40,70,.15)}
+.lbox .in{margin:6px 0;text-align:center;letter-spacing:.15em}.lbox p{color:var(--mut);font-size:13px}#perr{color:var(--warn);min-height:18px}
+.ph{display:none}
+@page{size:A4;margin:12mm}
+@media print{*{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{background:#fff;color:#000}.wrap{max-width:none;padding:0}.wrap>h1,.bar,.bar2,.banner,.foot,.add,#lockscr,.np{display:none!important}.ph{display:block;font-weight:700;font-size:14px;border-bottom:2px solid #1e3a5f;padding-bottom:6px;margin-bottom:6px}.card{border:0;box-shadow:none;padding:0;break-inside:avoid}.rcp{border:2px solid #1e3a5f;padding:16px}.in{border:0;border-bottom:1px solid #999;border-radius:0;background:none;padding:2px;color:#000}::placeholder{color:transparent}.cc{background:#e8edf4;color:#000}}
+.rcp{position:relative}.stamp{position:absolute;top:42%;left:50%;transform:translate(-50%,-50%) rotate(-18deg);font-size:44px;font-weight:800;color:#b3261e;border:4px solid #b3261e;padding:4px 18px;border-radius:8px;opacity:.75;pointer-events:none}
+.acts{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}.acts .btn:disabled{opacity:.6}.chk{display:flex;gap:8px;align-items:center;font-size:14px;margin:10px 0}.chk input{width:20px;height:20px}
+.rl.x span{text-decoration:line-through;opacity:.6}
+label.btn{cursor:pointer;display:inline-block}
+#loginscr{position:fixed;inset:0;z-index:60;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:20px}#loginscr[hidden]{display:none}#loginscr .in{letter-spacing:0}
+</style>
+<meta name="theme-color" content="#1e3a5f"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+</head>
+<body>
+<div id="lockscr"><div class="lbox"><h2 id="lt">Cargando…</h2><p id="lm"></p><input id="pin" class="in" type="password" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="Clave" hidden><input id="pin2" class="in" type="password" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="Repetí la clave" hidden><button id="pgo" class="btn pri" hidden>Entrar</button><p id="perr"></p><button id="pforgot" class="btn" hidden>Olvidé mi clave</button></div></div>
+<div id="loginscr" hidden><div class="lbox"><h2>Iniciar sesión</h2><p>Tesorería · Iglesia Dulce Refugio</p><input id="lmail" class="in" type="email" placeholder="Correo" autocomplete="username"><input id="lpass" class="in" type="password" placeholder="Contraseña" autocomplete="current-password"><button id="lgo" class="btn pri">Entrar</button><p id="lerr"></p></div></div>
+<div class="wrap">
+<h1>Iglesia Dulce Refugio<small>Sistema de caja y contabilidad · 2027 · Tesorero: Pablo López.</small></h1>
+<div class="bar"><select id="mes" aria-label="Mes"></select><div class="tabs"><button data-tab="c" class="on">Contabilidad</button><button data-tab="r">Resumen</button><button data-tab="b">Recibos</button></div></div>
+<div class="bar2"><button id="lock" class="btn"></button><button id="prt" class="btn">🖨 Imprimir</button><button id="out" class="btn" hidden>Salir</button><span id="st"></span></div>
+<div id="ask" class="banner" hidden>Para corregir un error, ingresá tu clave:<br><input id="apin" class="in" type="password" inputmode="numeric" autocomplete="off" style="max-width:200px;text-align:center"><br><button id="yes" class="btn">Desbloquear</button><button id="no" class="btn">Cancelar</button></div>
+<div id="warn" class="banner" hidden>Casillas automáticas desbloqueadas. Corregí lo que haga falta y volvé a bloquear. Las corregidas quedan marcadas en naranja; si borrás el número, vuelve la suma automática.</div>
+<main id="app"></main>
+<section class="card np" id="bk"><h2>Copia de seguridad</h2><div class="acts"><button class="btn" id="bmes">Descargar este mes</button><button class="btn" id="bano">Descargar todo el año</button><label class="btn" for="rfile">Restaurar copia…</label><input type="file" id="rfile" accept=".json,application/json" hidden></div><div id="rbox" class="banner" hidden><span id="rtxt"></span><br><input id="rpin" class="in" type="password" inputmode="numeric" autocomplete="off" style="max-width:200px;text-align:center"><br><button class="btn" id="ryes">Restaurar</button><button class="btn" id="rno">Cancelar</button></div></section>
+<p class="foot">Las casillas grises se calculan solas y están bloqueadas. Se escribe solo en las casillas blancas.</p>
+</div>
+<script>
+(()=>{
+// ===== CONFIGURACIÓN DE SUPABASE: pegá tus datos entre las comillas =====
+const SB_URL="",SB_KEY="";
+// ========================================================================
+const MES=["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
+const C=["p","r","d"],H={p:"Pesos $",r:"Reales R$",d:"Dólares US$"};
+let db=null,isOwner=false,unl=false,tab="c",cur=0,data={},dirty=new Set(),tmr=null,ed={},saving=false;
+const $=i=>document.getElementById(i),app=$("app");
+const t0=new Date();if(t0.getFullYear()===2027)cur=t0.getMonth();
+const mid=i=>String(i+1).padStart(2,"0");
+const blank=()=>({dep:[{},{},{}],gas:Array.from({length:8},()=>({})),ent:{dz:{},of:{},es:{}},ef:{},px:{},px0:{},sa:{},ov:{}});
+const M=i=>data[mid(i)]||(data[mid(i)]=blank());
+function norm(o){const b=blank(),m=Object.assign(b,JSON.parse(JSON.stringify(o||{})));m.ent=Object.assign({},m.ent);for(const k of["dz","of","es"])m.ent[k]=m.ent[k]||{};
+ for(const k of["ef","px","px0","sa","ov"])m[k]=m[k]||{};
+ m.dep=(m.dep&&m.dep.length?m.dep:b.dep).map(x=>x||{});m.gas=(m.gas&&m.gas.length?m.gas:b.gas).map(x=>x||{});return m}
+const n=x=>typeof x==="number"?x:0,r2=x=>Math.round(x*100)/100;
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=x=>typeof x==="number"?x.toLocaleString("es-UY",{maximumFractionDigits:2}):"";
+function num(s){s=String(s).trim().replace(/\s/g,"");if(!s)return null;if(/^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(s))s=s.replace(/\./g,"").replace(",",".");else s=s.replace(",",".");const v=parseFloat(s);return isFinite(v)?v:null}
+const get=(o,p)=>p.split(".").reduce((a,k)=>a==null?a:a[k],o);
+const setp=(o,p,v)=>{const a=p.split("."),l=a.pop();a.reduce((x,k)=>x[k]||(x[k]={}),o)[l]=v};
+function calc(i){let prev=null,out=null;
+ for(let k=0;k<=i;k++){const m=M(k),o={};
+  for(const c of C){
+   const V=(key,v)=>{const x=m.ov[key]&&m.ov[key][c];return typeof x==="number"?x:r2(v)};
+   const sa=V("sa",k?prev[c].fin:n(m.sa[c]));
+   const px0=V("px0",k?prev[c].px:n(m.px0[c]));
+   const dz=n(m.ent.dz[c]),of=n(m.ent.of[c]),es=n(m.ent.es[c]);
+   const dep=m.dep.reduce((s,x)=>s+n(x[c]),0),gts=m.gas.reduce((s,x)=>s+n(x[c]),0);
+   const gt=V("gt",gts),sub=V("sub",sa+dz+of+es),aft=V("aft",sub-gt);
+   const nat=V("nat",dz*.07),dis=V("dis",dz*.03),fin=V("fin",aft-nat-dis);
+   const px=V("px",n(m.px[c])),tot=V("tot",n(m.ef[c])+px);
+   o[c]={sa,px0,dep,gts,gt,sub,aft,nat,dis,fin,px,tot,diff:r2(tot-fin)};
+  }prev=o;out=o}
+ return out}
+const inp=(p,ph)=>`<input class="in" data-k="${p}" data-n="1" inputmode="decimal" placeholder="${ph||"0"}" value="${esc(fmt(get(M(cur),p)))}" autocomplete="off">`;
+const txt=(p,ph,l)=>`<input class="in" data-k="${p}"${l?` list="${l}"`:""} placeholder="${ph}" value="${esc(get(M(cur),p))}" autocomplete="off">`;
+const cc=(k,c,ro)=>`<div class="cc${ro?"":" ed"}" data-key="${k}" data-c="${c}"><span></span>${ro?"":`<input class="in" data-ov="${k}" data-c="${c}" inputmode="decimal">`}</div>`;
+const hd=l=>`<div class="r3 hd"><div>${l||""}</div>${C.map(c=>`<div>${H[c]}</div>`).join("")}</div>`;
+const R=(l,f,cls,sub)=>`<div class="r3 ${cls||""}"><div class="lb">${l}${sub?`<small>${sub}</small>`:""}</div>${C.map(f).join("")}</div>`;
+function viewC(){const m=M(cur),jan=cur===0;
+ let h=`<section class="card"><h2>Depósitos Prex</h2>${hd("Fecha")}`;
+ m.dep.forEach((_,i)=>{h+=`<div class="r4">${txt(`dep.${i}.f`,"dd/mm")}${C.map(c=>inp(`dep.${i}.${c}`)).join("")}</div>`});
+ h+=`<button class="add" data-add="dep">+ Agregar depósito</button>`+R("Total depositado",c=>cc("dep",c,1),"","Solo registro")+`</section>`;
+ h+=`<section class="card"><h2>Saldo en Prex</h2>${hd()}`+
+  R("Mes anterior",jan?c=>inp(`px0.${c}`):c=>cc("px0",c),"",jan?"Escribilo solo en enero":"Viene del mes anterior")+
+  R("Fin de mes",c=>inp(`px.${c}`),"","Lo que hay en la tarjeta")+`</section>`;
+ h+=`<datalist id="dl-t">${uniq(Object.values(data).flatMap(x=>x.gas.map(g=>g.t)).concat(rec.map(x=>x.c)))}</datalist><section class="card"><h2>Gastos</h2>`;
+ m.gas.forEach((_,i)=>{h+=`<div class="gr">${txt(`gas.${i}.f`,"dd/mm")}${txt(`gas.${i}.t`,"Detalle del gasto","dl-t")}${C.map(c=>inp(`gas.${i}.${c}`,H[c])).join("")}</div>`});
+ h+=`<button class="add" data-add="gas">+ Agregar gastos</button>`+hd()+R("Total de gastos",c=>cc("gts",c,1),"st")+`</section>`;
+ return h}
+function viewR(){const jan=cur===0;
+ return `<section class="card">${hd()}`+
+ R("Saldo del mes anterior",jan?c=>inp(`sa.${c}`):c=>cc("sa",c),"",jan?"Escribilo solo en enero":"Viene del mes anterior")+
+ `<h2 class="sec">Entradas</h2>`+
+ R("Diezmos",c=>inp(`ent.dz.${c}`))+R("Ofrendas",c=>inp(`ent.of.${c}`))+R("Ofrenda especial",c=>inp(`ent.es.${c}`))+
+ R("SUBTOTAL",c=>cc("sub",c),"st","Saldo anterior + entradas")+
+ R("Gastos totales del mes",c=>cc("gt",c),"","Viene de Contabilidad")+
+ R("TOTAL DESPUÉS DE GASTOS",c=>cc("aft",c),"st","Subtotal menos gastos")+
+ `<div class="gap"></div>`+
+ R("Diezmo nacional 7%",c=>cc("nat",c),"","7% de los diezmos")+
+ R("Diezmo distrital 3%",c=>cc("dis",c),"","3% de los diezmos")+
+ `<div class="gap"></div>`+
+ R("SALDO FINAL",c=>cc("fin",c),"st","Pasa al mes siguiente")+
+ `<h2 class="sec">¿Dónde está la plata?</h2>`+
+ R("Efectivo en caja",c=>inp(`ef.${c}`),"","Plata física")+
+ R("Saldo en Prex",c=>cc("px",c),"","Viene de Contabilidad")+
+ R("TOTAL EN CAJA",c=>cc("tot",c),"st","Efectivo + Prex")+
+ R("Control",c=>cc("diff",c,1),"","✔ = coincide con el saldo final")+`</section>`}
+function render(){app.innerHTML=(tab==="b"?"":`<div class="ph">IGLESIA DULCE REFUGIO · ${tab==="c"?"CONTABILIDAD":"RESUMEN DE CAJA"} · Tesorero: Pablo López.</div><div class="mh">${MES[cur]} 2027</div>`)+(tab==="c"?viewC():tab==="r"?viewR():viewB());updateCalc();top()}
+function updateCalc(){const Rr=calc(cur),m=M(cur);
+ app.querySelectorAll(".cc").forEach(el=>{const k=el.dataset.key,c=el.dataset.c,v=Rr[c][k],i=el.querySelector("input");
+  el.firstChild.textContent=k==="diff"?(Math.abs(v)<.005?"✔":fmt(v)):fmt(v);
+  if(i&&document.activeElement!==i)i.value=fmt(v);
+  el.classList.toggle("ovd",!!(m.ov[k]&&typeof m.ov[k][c]==="number"));
+  if(k==="diff"){const ok=Math.abs(v)<.005;el.classList.toggle("ok",ok);el.classList.toggle("bad",!ok)}})}
+const st=s=>$("st").textContent=s;
+function top(){document.body.classList.toggle("unl",unl);document.body.dataset.tab=tab;
+ $("lock").textContent=unl?"🔓 Volver a bloquear":"🔒 Autosumas bloqueadas";$("warn").hidden=!unl;
+ document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.tab===tab));$("mes").value=cur}
+function changed(){dirty.add(mid(cur));ed[mid(cur)]=Date.now();updateCalc();clearTimeout(tmr);tmr=setTimeout(save,700);st("Guardando…")}
+async function save(){if(saving){tmr=setTimeout(save,300);return}const ids=[...dirty];dirty.clear();if(!ids.length)return;saving=true;try{await save2(ids)}finally{saving=false;ids.forEach(i=>ed[i]=Date.now())}}
+async function save2(ids){
+ try{if(db){for(const i of ids)await db.doc("months/"+i).set(JSON.parse(JSON.stringify(data[i])));st("Guardado ✔ (en todos tus equipos)")}
+  else{localStorage.setItem("dr2027",JSON.stringify(data));st("Guardado en este equipo")}}
+ catch(e){ids.forEach(i=>dirty.add(i));st("No se pudo guardar. Reintentando…");tmr=setTimeout(save,4000)}}
+app.addEventListener("input",e=>{const t=e.target,m=M(cur);
+ if(t.dataset.k){setp(m,t.dataset.k,t.dataset.n?num(t.value):t.value);changed()}
+ else if(t.dataset.ov){const k=t.dataset.ov,c=t.dataset.c,v=num(t.value);m.ov[k]=m.ov[k]||{};if(v===null)delete m.ov[k][c];else m.ov[k][c]=v;changed()}});
+app.addEventListener("change",e=>{const t=e.target;if(t.dataset.n)t.value=fmt(num(t.value));updateCalc()});
+app.addEventListener("click",e=>{const a=e.target.dataset.add;if(!a)return;const m=M(cur);
+ if(a==="dep")m.dep.push({});else for(let i=0;i<4;i++)m.gas.push({});dirty.add(mid(cur));render();clearTimeout(tmr);tmr=setTimeout(save,300)});
+const hash=async s=>{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("dr2027:"+s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")};
+let pinH=null,pinErr=false,rec=[],selRec=null,draft={f:new Date().toISOString().slice(0,10),n:"",c:"",m:"p",v:null,fp:"Efectivo",go:true};
+async function loadPin(){try{if(db){const s=await db.doc("config/pin").get();pinH=s.exists&&s.data().h?s.data().h:null}else pinH=localStorage.getItem("dr2027pin")}catch(e){pinErr=true}}
+async function savePin(h){pinH=h||null;try{if(db)await db.doc("config/pin").set({h:h||""});else if(h)localStorage.setItem("dr2027pin",h);else localStorage.removeItem("dr2027pin")}catch(e){}}
+function showGate(){const set=!pinH,g=$("lockscr");g.hidden=false;
+ if(pinErr){$("lt").textContent="No se pudo conectar";$("lm").textContent="Revisá la conexión y volvé a abrir el programa.";return}
+ $("lt").textContent=set?"Creá tu clave":"Ingresá tu clave";
+ $("lm").textContent=set?"Elegí una clave de 4 a 12 caracteres. Sirve para abrir el programa y para desbloquear las autosumas.":"Tesorería · Iglesia Dulce Refugio";
+ $("pin").hidden=false;$("pgo").hidden=false;$("pin2").hidden=!set;$("pin").value=$("pin2").value="";$("perr").textContent="";$("pforgot").hidden=set||!isOwner;$("pin").focus()}
+$("pgo").onclick=async()=>{const p=$("pin").value;if(p.length<4){$("perr").textContent="La clave debe tener al menos 4 caracteres.";return}
+ if(!pinH){if(p!==$("pin2").value){$("perr").textContent="Las dos claves no coinciden.";return}await savePin(await hash(p));$("lockscr").hidden=true}
+ else if(await hash(p)===pinH)$("lockscr").hidden=true;else{$("perr").textContent="Clave incorrecta.";$("pin").value=""}};
+$("pforgot").onclick=async()=>{await savePin(null);showGate()};
+[$("pin"),$("pin2")].forEach(i=>i.onkeydown=e=>{if(e.key==="Enter")$("pgo").click()});
+const fdate=s=>s?s.split("-").reverse().join("/"):"";
+const nextId=()=>String(rec.reduce((a,x)=>Math.max(a,+x.id),0)+1).padStart(4,"0");
+const receipt=r=>`<section class="card rcp">${r.x?`<div class="stamp">ANULADO</div>`:""}<div class="rh"><div><b>IGLESIA DULCE REFUGIO</b><br>Tesorería</div><div class="rn">RECIBO<br>N.º ${esc(r.id)}</div></div><div class="rrow"><span>Fecha</span><b>${fdate(r.f)}</b></div><div class="rrow"><span>Pagado a</span><b>${esc(r.n)}</b></div><div class="rrow"><span>Concepto</span><b>${esc(r.c)}</b></div><div class="rrow"><span>Forma de pago</span><b>${esc(r.fp)}</b></div><div class="rtot"><span>TOTAL</span><b>${H[r.m]} ${fmt(r.v)}</b></div><div class="sig"><div>Tesorero: Pablo López.</div><div>Recibí conforme (firma y aclaración)</div></div></section>`;
+function viewB(){const r=rec.find(x=>x.id===selRec),rl=rec.filter(x=>inMes(x,cur)),ot=rec.filter(x=>!x.f||x.f.slice(0,4)!=="2027");
+ const opt=(a,v)=>a.map(([k,l])=>`<option value="${k}"${v===k?" selected":""}>${l}</option>`).join("");
+ return `<datalist id="dl-n">${uniq(rec.map(x=>x.n))}</datalist><datalist id="dl-c">${uniq(rec.map(x=>x.c))}</datalist><section class="card np"><h2>Nuevo recibo</h2>${dict?`<button class="btn" id="mic" type="button">${listening?"⏹ Terminar":"🎤 Hablar para completar"}</button><p class="foot">Decí por ejemplo: pago de luz a UTE, tres mil quinientos pesos, en efectivo.</p>`:""}<div class="fld"><label>Fecha</label><input class="in l" type="date" data-d="f" value="${esc(draft.f)}"></div><div class="fld"><label>Pagado a (nombre)</label><input class="in l" data-d="n" list="dl-n" value="${esc(draft.n)}" autocomplete="off"></div><div class="fld"><label>Concepto o detalle del gasto</label><input class="in l" data-d="c" list="dl-c" value="${esc(draft.c)}" autocomplete="off"></div><div class="fld two"><div><label>Moneda</label><select class="in l" data-d="m">${opt(C.map(c=>[c,H[c]]),draft.m)}</select></div><div><label>Monto</label><input class="in" data-d="v" data-n="1" inputmode="decimal" placeholder="0" value="${esc(fmt(draft.v))}"></div></div><div class="fld"><label>Forma de pago</label><select class="in l" data-d="fp">${opt([["Efectivo","Efectivo"],["Prex","Prex (tarjeta)"]],draft.fp)}</select></div><label class="chk"><input type="checkbox" data-d="go"${draft.go?" checked":""}> Anotar también en la planilla de gastos</label><button class="btn pri" id="rsave">Guardar recibo N.º ${nextId()}</button></section>`+
+ (r?receipt(r)+(r.x?"":`<div class="acts np"><button class="btn" id="ranot"${r.g?" disabled":""}>${r.g?"Ya anotado en gastos":"Anotar en gastos"}</button><button class="btn" id="ranu">Anular recibo</button></div><div id="anbox" class="banner np" hidden>Para anular el recibo N.º ${esc(r.id)} ingresá tu clave:<br><input id="anpin" class="in" type="password" inputmode="numeric" autocomplete="off" style="max-width:200px;text-align:center"><br><button class="btn" id="anyes">Anular</button><button class="btn" id="anno">Cancelar</button></div>`)+`<p class="foot np">Para imprimirlo tocá Imprimir.</p>`:"")+
+ `<section class="card np"><h2>Talonario de ${MES[cur]} 2027</h2>${rl.length?rl.slice().reverse().map(x=>`<div class="rl${x.x?" x":""}"><span><b>N.º ${esc(x.id)}</b>${x.x?" ANULADO":""} · ${fdate(x.f)} · ${esc(x.n)} · ${H[x.m]} ${fmt(x.v)}</span><button class="btn" data-sel="${esc(x.id)}">Ver</button></div>`).join(""):`<p class="foot">No hay recibos en este mes.</p>`}</section>`+(ot.length?`<section class="card np"><h2>Recibos con fecha fuera de 2027</h2>${ot.map(x=>`<div class="rl"><span><b>N.º ${esc(x.id)}</b> · ${fdate(x.f)} · ${esc(x.n)}</span><button class="btn" data-sel="${esc(x.id)}">Ver</button></div>`).join("")}</section>`:"")}
+async function saveRec(){if(!draft.n.trim()||draft.v==null){st("Completá el nombre y el monto.");return}
+ const nx=nextId(),r={f:draft.f,n:draft.n.trim(),c:draft.c.trim(),m:draft.m,v:draft.v,fp:draft.fp};
+ const o=Object.assign({id:nx},r);rec.push(o);selRec=nx;draft.n="";draft.c="";draft.v=null;if(draft.go)anotar(o);
+ if(!draft.go)await persistRec(o);st("Recibo N.º "+nx+" guardado ✔"+(draft.go?" y anotado en gastos":""));
+ render();window.scrollTo(0,0)}
+app.addEventListener("input",e=>{const t=e.target,k=t.dataset.d;if(k)draft[k]=t.type==="checkbox"?t.checked:t.dataset.n?num(t.value):t.value});
+app.addEventListener("change",e=>{const t=e.target;if(t.dataset.d==="c"){const q=t.value.trim().toLowerCase(),l=rec.slice().reverse().find(x=>!x.x&&x.c.toLowerCase()===q);if(l&&!draft.n&&draft.v==null){draft.n=l.n;draft.m=l.m;draft.v=l.v;draft.fp=l.fp;render()}}});
+app.addEventListener("click",e=>{const t=e.target;if(t.dataset.sel){selRec=t.dataset.sel;render();window.scrollTo(0,0)}else if(t.id==="rsave")saveRec();else if(t.id==="ranot"){const r=rec.find(x=>x.id===selRec);if(r&&!r.g&&!r.x){anotar(r);render()}}else if(t.id==="ranu")$("anbox").hidden=false;else if(t.id==="anno")$("anbox").hidden=true;else if(t.id==="anyes")anular();else if(t.id==="mic")toggleMic()});
+let dict=null,sam=null,said="",listening=false;
+const uniq=a=>[...new Set(a.filter(Boolean))].map(v=>`<option value="${esc(v)}">`).join("");
+const touch=i=>{dirty.add(i);ed[i]=Date.now();clearTimeout(tmr);tmr=setTimeout(save,500)};
+let edR=0,recBusy=0;
+async function persistRec(r){recBusy++;try{if(db){const d=JSON.parse(JSON.stringify(r));delete d.id;await db.doc("recibos/"+r.id).set(d)}else localStorage.setItem("dr2027rec",JSON.stringify(rec))}catch(e){st("No se pudo guardar el recibo.")}finally{recBusy--;edR=Date.now()}}
+function anotar(r){const mo=+r.f.slice(5,7),i=(r.f.slice(0,4)==="2027"&&mo>=1&&mo<=12)?mo-1:cur,m=M(i);
+ let k=m.gas.findIndex(x=>!x.f&&!x.t&&x.p==null&&x.r==null&&x.d==null);if(k<0){m.gas.push({});k=m.gas.length-1}
+ m.gas[k]={f:fdate(r.f).slice(0,5),t:(r.c||"Gasto")+" – "+r.n+" (recibo "+r.id+")",rid:r.id};m.gas[k][r.m]=r.v;
+ r.g=mid(i);touch(mid(i));persistRec(r);st("Anotado en los gastos de "+MES[i]+" ✔")}
+async function anular(){const r=rec.find(x=>x.id===selRec);if(!r||r.x)return;
+ if(await hash($("anpin").value)!==pinH){st("Clave incorrecta.");return}
+ if(r.g){const m=M(+r.g-1),k=m.gas.findIndex(x=>x.rid===r.id);if(k>=0)m.gas[k]={};touch(r.g)}
+ r.x=true;r.g=null;await persistRec(r);st("Recibo N.º "+r.id+" anulado.");render()}
+let rc=null;
+const micBtn=()=>{const b=$("mic");if(b)b.textContent=listening?"⏹ Terminar":"🎤 Hablar para completar"};
+function toggleMic(){if(!dict)return;if(listening){rc&&rc.stop();return}
+ rc=new dict.SR();rc.lang="es-UY";rc.interimResults=false;said="";
+ rc.onresult=e=>{said=[...e.results].map(r=>r[0].transcript).join(" ")};
+ rc.onstart=()=>{listening=true;micBtn()};
+ rc.onend=async()=>{listening=false;micBtn();const t=said.trim();said="";if(t)await fillFrom(t)};
+ rc.onerror=()=>st("No se pudo usar el micrófono.");rc.start()}
+async function fillFrom(t){let x=t;const m=x.match(/\d[\d.,]*/);
+ if(m){draft.v=num(m[0].replace(/[.,]$/,""));x=x.replace(m[0],"")}
+ draft.m=/real/i.test(t)?"r":/d[oó]lar/i.test(t)?"d":"p";draft.fp=/prex|tarjeta/i.test(t)?"Prex":"Efectivo";
+ const n=x.match(/\ba ([A-ZÁÉÍÓÚÑ][^,.]*)/);if(n)draft.n=n[1].trim();
+ draft.c=x.replace(/(pesos|reales|d[oó]lares|en efectivo|con tarjeta|prex|\ba [A-ZÁÉÍÓÚÑ][^,.]*)/gi,"").replace(/[,.]\s*/g," ").replace(/\s+/g," ").trim()||t;
+ st("Revisá los datos (sobre todo el nombre) y guardá el recibo.");render()}
+function initVoice(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(SR){dict={SR};if(tab==="b")render()}
+ dl={save:async({filename,data})=>{const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([data],{type:"application/json"}));a.download=filename;document.body.appendChild(a);a.click();a.remove()}}}
+let dl=null,pend=null;
+const slug=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+const inMes=(x,i)=>!!x.f&&x.f.slice(0,7)==="2027-"+mid(i);
+async function bajar(nombre,obj){if(!dl){st("Este equipo no permite descargar. Abrí el programa en un navegador.");return}
+ try{await dl.save({filename:nombre,data:JSON.stringify(obj,null,1)});st("Copia descargada ✔")}
+ catch(e){st(e&&e.code==="declined"?"Descarga cancelada.":e&&e.code==="host_unavailable"?"Esta app no puede guardar archivos. Abrilo en un navegador.":"No se pudo descargar la copia.")}}
+$("bmes").onclick=()=>bajar(`caja-dulce-refugio-2027-${mid(cur)}-${slug(MES[cur])}.json`,{tipo:"mes",mes:mid(cur),datos:M(cur),recibos:rec.filter(x=>inMes(x,cur))});
+$("bano").onclick=()=>bajar("caja-dulce-refugio-2027-completa.json",{tipo:"anio",meses:data,recibos:rec});
+$("rfile").onchange=e=>{const f=e.target.files[0];e.target.value="";if(!f)return;const fr=new FileReader();
+ fr.onload=()=>{try{const o=JSON.parse(fr.result);if(o.tipo!=="mes"&&o.tipo!=="anio")throw 0;pend=o;
+  $("rtxt").textContent=o.tipo==="mes"?"Vas a restaurar "+MES[+o.mes-1]+" 2027 y sus recibos. Reemplaza lo que hay en ese mes. Ingresá tu clave:":"Vas a restaurar todo el año y los recibos. Reemplaza lo que hay. Ingresá tu clave:";$("rbox").hidden=false}catch(x){st("Ese archivo no es una copia de este programa.")}};fr.readAsText(f)};
+$("rno").onclick=()=>{pend=null;$("rbox").hidden=true};
+$("ryes").onclick=async()=>{if(!pend)return;if(await hash($("rpin").value)!==pinH){st("Clave incorrecta.");return}
+ const o=pend;pend=null;$("rpin").value="";$("rbox").hidden=true;
+ const ms=o.tipo==="mes"?{[o.mes]:o.datos}:o.meses;
+ for(const k in ms){data[k]=norm(ms[k]);touch(k)}
+ for(const r of (o.recibos||[])){const i=rec.findIndex(x=>x.id===r.id);if(i>=0)rec[i]=r;else rec.push(r);await persistRec(r)}
+ rec.sort((a,b)=>a.id<b.id?-1:1);st("Copia restaurada ✔");render()};
+let sb=null;
+function adapter(uid){const T="caja_docs";
+ return{doc:p=>({
+  get:async()=>{const{data,error}=await sb.from(T).select("data").eq("id",p).maybeSingle();if(error)throw error;return{exists:!!data,data:()=>data&&data.data}},
+  set:async v=>{const{error}=await sb.from(T).upsert({id:p,owner:uid,data:v,updated_at:new Date().toISOString()});if(error)throw error}}),
+ collection:col=>({onSnapshot:(cb,err)=>{let last="",stop=false;const ck="sbc_"+col;
+  const give=rows=>cb({docs:rows.map(r=>({id:r.id.slice(col.length+1),exists:true,data:()=>r.data}))});
+  const pull=async()=>{try{const{data,error}=await sb.from(T).select("id,data").like("id",col+"/%");if(error)throw error;
+    const j=JSON.stringify(data);try{localStorage.setItem(ck,j)}catch(e){}if(j!==last){last=j;give(data)}}
+   catch(e){if(!last){try{const c=localStorage.getItem(ck);if(c){last=c;give(JSON.parse(c))}}catch(x){}}if(err)err(e)}};
+  pull();const iv=setInterval(()=>{if(!stop&&!document.hidden)pull()},20000),vis=()=>{if(!document.hidden)pull()};
+  document.addEventListener("visibilitychange",vis);return()=>{stop=true;clearInterval(iv);document.removeEventListener("visibilitychange",vis)}}})}}
+async function sbInit(){if(!SB_URL||!SB_KEY||!window.supabase)return null;
+ sb=window.supabase.createClient(SB_URL,SB_KEY);
+ let{data:{session}}=await sb.auth.getSession();
+ if(!session)await new Promise(res=>{const g=$("loginscr");g.hidden=false;
+  const go=async()=>{$("lerr").textContent="";const r=await sb.auth.signInWithPassword({email:$("lmail").value.trim(),password:$("lpass").value});
+   if(r.error){$("lerr").textContent=/fetch|network/i.test(r.error.message)?"No hay conexión.":"Correo o contraseña incorrectos.";return}
+   session=r.data.session;g.hidden=true;res()};
+  $("lgo").onclick=go;$("lpass").onkeydown=e=>{if(e.key==="Enter")go()}});
+ $("out").hidden=false;$("out").onclick=async()=>{await sb.auth.signOut();location.reload()};
+ return adapter(session.user.id)}
+$("prt").onclick=()=>window.print();
+$("mes").innerHTML=MES.map((x,i)=>`<option value="${i}">${x} 2027</option>`).join("");
+$("mes").onchange=e=>{cur=+e.target.value;render()};
+document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{tab=b.dataset.tab;render()});
+$("lock").onclick=()=>{if(unl){unl=false;top();return}
+ $("ask").hidden=false};
+$("yes").onclick=async()=>{if(await hash($("apin").value)===pinH){unl=true;$("ask").hidden=true;$("apin").value="";top()}else st("Clave incorrecta.")};
+$("no").onclick=()=>{$("ask").hidden=true};
+render();
+(async()=>{
+ try{db=await sbInit();isOwner=!!db}catch(e){st("No se pudo conectar con la base de datos.")}
+ await loadPin();showGate();initVoice();if(db){const t=setTimeout(()=>st("No se puede conectar todavía. Los datos pueden no estar al día."),10000);
+  db.collection("months").onSnapshot(s=>{clearTimeout(t);
+   s.docs.forEach(d=>{if(!dirty.has(d.id)&&!saving&&Date.now()-(ed[d.id]||0)>4000)data[d.id]=norm(d.data())});
+   if(app.contains(document.activeElement)&&document.activeElement.tagName==="INPUT")updateCalc();else render();
+   st("Sincronizado ✔")},e=>st("Error de conexión: "+(e.message||e.code||"")));
+  db.collection("recibos").onSnapshot(s=>{if(recBusy||Date.now()-edR<4000)return;rec=s.docs.map(d=>Object.assign({id:d.id},d.data())).sort((a,b)=>a.id<b.id?-1:1);if(tab==="b"&&!(document.activeElement&&document.activeElement.tagName==="INPUT"))render()})}
+ else{try{const s=localStorage.getItem("dr2027");if(s){data=JSON.parse(s);for(const k in data)data[k]=norm(data[k])}}catch(e){}
+  try{rec=JSON.parse(localStorage.getItem("dr2027rec")||"[]")}catch(e){}render();st("Modo local: se guarda solo en este equipo")}
+})();
+if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
+})();
+</script>
+</body>
+</html>
