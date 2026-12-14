@@ -63,6 +63,12 @@ select,.btn,.tabs button{font:inherit;font-size:16px;padding:9px 12px;border:1px
 .rl.x span{text-decoration:line-through;opacity:.6}
 label.btn{cursor:pointer;display:inline-block}
 #loginscr{position:fixed;inset:0;z-index:60;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:20px}#loginscr[hidden]{display:none}#loginscr .in{letter-spacing:0}
+#calcb{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:40;font-size:22px;border-radius:50%;width:52px;height:52px;padding:0;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+#calc{position:fixed;left:0;right:0;bottom:0;max-height:60vh;overflow:auto;background:var(--card);border-top:1px solid var(--line);border-radius:16px 16px 0 0;padding:12px 12px calc(12px + env(safe-area-inset-bottom,0px));z-index:45;box-shadow:0 -4px 16px rgba(0,0,0,.2)}#calc[hidden]{display:none}#calc .in{margin:4px 0}
+.ci{display:flex;justify-content:space-between;gap:8px;padding:6px 0;border-bottom:1px dotted var(--line);font-size:14px}.ctot{font-size:20px;margin:8px 0;text-align:right}
+.rf{display:flex;gap:8px;align-items:center;margin:10px 0}.rf label{color:var(--mut);white-space:nowrap;font-size:13px}.rf .in{flex:1}
+.son{font-style:italic;margin:6px 0 10px;padding:8px;background:var(--calc);border-radius:8px;min-height:36px}.son:empty::before{content:"Acá se escribe sola la cantidad en letras";color:var(--mut)}
+@media print{#calcb,#calc{display:none!important}.son{background:none;padding:0}}
 </style>
 <meta name="theme-color" content="#1e3a5f"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-192.png">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.112.3/dist/umd/supabase.js"></script>
@@ -77,9 +83,11 @@ label.btn{cursor:pointer;display:inline-block}
 <div id="ask" class="banner" hidden>Para corregir un error, ingresá tu clave:<br><input id="apin" class="in" type="password" inputmode="numeric" autocomplete="off" style="max-width:200px;text-align:center"><br><button id="yes" class="btn">Desbloquear</button><button id="no" class="btn">Cancelar</button></div>
 <div id="warn" class="banner" hidden>Casillas automáticas desbloqueadas. Corregí lo que haga falta y volvé a bloquear. Las corregidas quedan marcadas en naranja; si borrás el número, vuelve la suma automática.</div>
 <main id="app"></main>
-<section class="card np" id="bk"><h2>Copia de seguridad</h2><div class="acts"><button class="btn" id="bmes">Descargar este mes</button><button class="btn" id="bano">Descargar todo el año</button><label class="btn" for="rfile">Restaurar copia…</label><input type="file" id="rfile" accept=".json,application/json" hidden></div><div id="rbox" class="banner" hidden><span id="rtxt"></span><br><input id="rpin" class="in" type="password" inputmode="numeric" autocomplete="off" style="max-width:200px;text-align:center"><br><button class="btn" id="ryes">Restaurar</button><button class="btn" id="rno">Cancelar</button></div></section>
+<section class="card np" id="bk"><h2>Copia de seguridad</h2><p id="bkn" class="foot"></p><div class="acts"><button class="btn" id="bmes">Descargar este mes</button><button class="btn" id="bano">Descargar todo el año</button><label class="btn" for="rfile">Restaurar copia…</label><input type="file" id="rfile" accept=".json,application/json" hidden></div><div id="rbox" class="banner" hidden><span id="rtxt"></span><br><input id="rpin" class="in" type="password" inputmode="numeric" autocomplete="off" style="max-width:200px;text-align:center"><br><button class="btn" id="ryes">Restaurar</button><button class="btn" id="rno">Cancelar</button></div></section>
 <p class="foot">Las casillas grises se calculan solas y están bloqueadas. Se escribe solo en las casillas blancas.</p>
 </div>
+<button id="calcb" class="btn" aria-label="Sumadora">🧮</button>
+<div id="calc" hidden><h2>Sumadora</h2><div id="cl"></div><div class="ctot">Total: <b id="ctot">0</b></div><input id="cin" class="in" inputmode="decimal" placeholder="Número" autocomplete="off"><input id="cnote" class="in l" placeholder="Nota (opcional)" autocomplete="off"><div class="acts"><button id="cplus" class="btn pri" style="width:auto;margin:0">+ Sumar</button><button id="cminus" class="btn">− Restar</button></div><div class="acts"><button id="cuse" class="btn">Usar el total en la casilla</button><button id="cclear" class="btn">Borrar todo</button><button id="cclose" class="btn">Cerrar</button></div></div>
 <script>
 (()=>{
 // ===== CONFIGURACIÓN DE SUPABASE: pegá tus datos entre las comillas =====
@@ -161,10 +169,10 @@ const st=s=>$("st").textContent=s;
 function top(){document.body.classList.toggle("unl",unl);document.body.dataset.tab=tab;
  $("lock").textContent=unl?"🔓 Volver a bloquear":"🔒 Autosumas bloqueadas";$("warn").hidden=!unl;
  document.querySelectorAll(".tabs button").forEach(b=>b.classList.toggle("on",b.dataset.tab===tab));$("mes").value=cur}
-function changed(){dirty.add(mid(cur));ed[mid(cur)]=Date.now();updateCalc();clearTimeout(tmr);tmr=setTimeout(save,700);st("Guardando…")}
+function changed(){dirty.add(mid(cur));ed[mid(cur)]=Date.now();if(db)try{localStorage.setItem("dr_pend_"+mid(cur),JSON.stringify(M(cur)))}catch(e){}updateCalc();clearTimeout(tmr);tmr=setTimeout(save,700);st("Guardando…")}
 async function save(){if(saving){tmr=setTimeout(save,300);return}const ids=[...dirty];dirty.clear();if(!ids.length)return;saving=true;try{await save2(ids)}finally{saving=false;ids.forEach(i=>ed[i]=Date.now())}}
 async function save2(ids){
- try{if(db){for(const i of ids)await db.doc("months/"+i).set(JSON.parse(JSON.stringify(data[i])));st("Guardado ✔ (en todos tus equipos)")}
+ try{if(db){for(const i of ids)await db.doc("months/"+i).set(JSON.parse(JSON.stringify(data[i])));ids.forEach(i=>{cacheSet("months",i,data[i]);if(!dirty.has(i))try{localStorage.removeItem("dr_pend_"+i)}catch(e){}});st("Guardado ✔ (en todos tus equipos)")}
   else{localStorage.setItem("dr2027",JSON.stringify(data));st("Guardado en este equipo")}}
  catch(e){ids.forEach(i=>dirty.add(i));st("No se pudo guardar. Reintentando…");tmr=setTimeout(save,4000)}}
 app.addEventListener("input",e=>{const t=e.target,m=M(cur);
@@ -175,8 +183,8 @@ app.addEventListener("click",e=>{const a=e.target.dataset.add;if(!a)return;const
  if(a==="dep")m.dep.push({});else for(let i=0;i<4;i++)m.gas.push({});dirty.add(mid(cur));render();clearTimeout(tmr);tmr=setTimeout(save,300)});
 const hash=async s=>{const b=await crypto.subtle.digest("SHA-256",new TextEncoder().encode("dr2027:"+s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join("")};
 let pinH=null,pinErr=false,rec=[],selRec=null,draft={f:new Date().toISOString().slice(0,10),n:"",c:"",m:"p",v:null,fp:"Efectivo",go:true};
-async function loadPin(){try{if(db){const s=await db.doc("config/pin").get();pinH=s.exists&&s.data().h?s.data().h:null}else pinH=localStorage.getItem("dr2027pin")}catch(e){pinErr=true}}
-async function savePin(h){pinH=h||null;try{if(db)await db.doc("config/pin").set({h:h||""});else if(h)localStorage.setItem("dr2027pin",h);else localStorage.removeItem("dr2027pin")}catch(e){}}
+async function loadPin(){try{if(db){const s=await db.doc("config/pin").get();pinH=s.exists&&s.data().h?s.data().h:null}else pinH=localStorage.getItem("dr2027pin");if(db)try{localStorage.setItem("dr_pin",pinH||"")}catch(e){}}catch(e){let c=null;try{c=localStorage.getItem("dr_pin")}catch(x){}if(c)pinH=c;else pinErr=true}}
+async function savePin(h){pinH=h||null;try{localStorage.setItem("dr_pin",h||"")}catch(e){}try{if(db)await db.doc("config/pin").set({h:h||""});else if(h)localStorage.setItem("dr2027pin",h);else localStorage.removeItem("dr2027pin")}catch(e){}}
 function showGate(){const set=!pinH,g=$("lockscr");g.hidden=false;
  if(pinErr){$("lt").textContent="No se pudo conectar";$("lm").textContent="Revisá la conexión y volvé a abrir el programa.";return}
  $("lt").textContent=set?"Creá tu clave":"Ingresá tu clave";
@@ -189,25 +197,39 @@ $("pforgot").onclick=async()=>{await savePin(null);showGate()};
 [$("pin"),$("pin2")].forEach(i=>i.onkeydown=e=>{if(e.key==="Enter")$("pgo").click()});
 const fdate=s=>s?s.split("-").reverse().join("/"):"";
 const nextId=()=>String(rec.reduce((a,x)=>Math.max(a,+x.id),0)+1).padStart(4,"0");
-const receipt=r=>`<section class="card rcp">${r.x?`<div class="stamp">ANULADO</div>`:""}<div class="rh"><div><b>IGLESIA DULCE REFUGIO</b><br>Tesorería</div><div class="rn">RECIBO<br>N.º ${esc(r.id)}</div></div><div class="rrow"><span>Fecha</span><b>${fdate(r.f)}</b></div><div class="rrow"><span>Pagado a</span><b>${esc(r.n)}</b></div><div class="rrow"><span>Concepto</span><b>${esc(r.c)}</b></div><div class="rrow"><span>Forma de pago</span><b>${esc(r.fp)}</b></div><div class="rtot"><span>TOTAL</span><b>${H[r.m]} ${fmt(r.v)}</b></div><div class="sig"><div>Tesorero: Pablo López.</div><div>Recibí conforme (firma y aclaración)</div></div></section>`;
+const U=["","uno","dos","tres","cuatro","cinco","seis","siete","ocho","nueve","diez","once","doce","trece","catorce","quince","dieciséis","diecisiete","dieciocho","diecinueve","veinte","veintiuno","veintidós","veintitrés","veinticuatro","veinticinco","veintiséis","veintisiete","veintiocho","veintinueve"];
+const D=["","","","treinta","cuarenta","cincuenta","sesenta","setenta","ochenta","noventa"];
+const CE=["","ciento","doscientos","trescientos","cuatrocientos","quinientos","seiscientos","setecientos","ochocientos","novecientos"];
+const un=w=>w.replace(/veintiuno$/,"veintiún").replace(/uno$/,"un");
+function w3(n){if(n===100)return"cien";const c=Math.floor(n/100),r=n%100;let t=CE[c];
+ if(r){const x=r<30?U[r]:D[Math.floor(r/10)]+(r%10?" y "+U[r%10]:"");t+=(t?" ":"")+x}return t}
+function words(n){if(n===0)return"cero";const m=Math.floor(n/1e6),k=Math.floor(n%1e6/1e3),r=n%1e3;let t="";
+ if(m)t+=m===1?"un millón":un(w3(m))+" millones";if(k)t+=(t?" ":"")+(k===1?"mil":un(w3(k))+" mil");if(r)t+=(t?" ":"")+w3(r);return t}
+const MON={p:["peso","pesos"],r:["real","reales"],d:["dólar","dólares"]};
+function sonText(r){const v=r.v;if(typeof v!=="number"||v<0||v>=1e9)return"";const e=Math.floor(v),c=Math.round((v-e)*100),mo=MON[r.m]||MON.p;
+ return "Son "+un(words(e))+(e>0&&e%1e6===0?" de ":" ")+(e===1?mo[0]:mo[1])+(c?" con "+String(c).padStart(2,"0")+"/100":"")+"."}
+const receipt=r=>`<section class="card rcp">${r.x?`<div class="stamp">ANULADO</div>`:""}<div class="rh"><div><b>IGLESIA DULCE REFUGIO</b><br>Tesorería</div><div class="rn">RECIBO<br>N.º ${esc(r.id)}</div></div><div class="rrow"><span>Fecha</span><b>${fdate(r.f)}</b></div><div class="rrow"><span>Recibí de</span><b>Iglesia Dulce Refugio</b></div><div class="rrow"><span>Nombre de quien recibe</span><b>${esc(r.n)}</b></div><div class="rrow"><span>Por concepto de</span><b>${esc(r.c)}</b></div><div class="rrow"><span>Forma de pago</span><b>${esc(r.fp)}</b></div><div class="rtot"><span>VALOR</span><b>${H[r.m]} ${fmt(r.v)}</b></div><div class="son">${esc(sonText(r))}</div><div class="sig"><div>Tesorero: Pablo López.</div><div>Firma y aclaración de quien recibe</div></div></section>`;
+function recForm(){const d=draft;return `<section class="card rcp${selRec?" np":""}"><div class="rh"><div><b>IGLESIA DULCE REFUGIO</b><br>Tesorería</div><div class="rn">RECIBO<br>N.º ${nextId()}</div></div><div class="rf"><label>Fecha</label><input class="in l" type="date" data-d="f" value="${esc(d.f)}"></div><div class="rf"><label>VALOR</label><select class="in l" data-d="m" style="max-width:130px">${C.map(c=>`<option value="${c}"${d.m===c?" selected":""}>${H[c]}</option>`).join("")}</select><input class="in" data-d="v" data-n="1" inputmode="decimal" placeholder="0" value="${esc(fmt(d.v))}"></div><div class="son" id="son">${esc(sonText(d))}</div><div class="rf"><label>Recibí de</label><b>Iglesia Dulce Refugio</b></div><div class="rf"><label>Nombre de quien recibe</label><input class="in l" data-d="n" list="dl-n" value="${esc(d.n)}" autocomplete="off"></div><div class="rf"><label>Por concepto de</label><input class="in l" data-d="c" list="dl-c" value="${esc(d.c)}" autocomplete="off"></div><div class="rf"><label>Forma de pago</label><select class="in l" data-d="fp"><option value="Efectivo"${d.fp==="Efectivo"?" selected":""}>Efectivo</option><option value="Prex"${d.fp==="Prex"?" selected":""}>Prex (tarjeta)</option></select></div><div class="sig"><div>Tesorero: Pablo López.</div><div>Firma y aclaración de quien recibe</div></div></section>`}
 function viewB(){const r=rec.find(x=>x.id===selRec),rl=rec.filter(x=>inMes(x,cur)),ot=rec.filter(x=>!x.f||x.f.slice(0,4)!=="2027");
- const opt=(a,v)=>a.map(([k,l])=>`<option value="${k}"${v===k?" selected":""}>${l}</option>`).join("");
- return `<datalist id="dl-n">${uniq(rec.map(x=>x.n))}</datalist><datalist id="dl-c">${uniq(rec.map(x=>x.c))}</datalist><section class="card np"><h2>Nuevo recibo</h2>${dict?`<button class="btn" id="mic" type="button">${listening?"⏹ Terminar":"🎤 Hablar para completar"}</button><p class="foot">Decí por ejemplo: pago de luz a UTE, tres mil quinientos pesos, en efectivo.</p>`:""}<div class="fld"><label>Fecha</label><input class="in l" type="date" data-d="f" value="${esc(draft.f)}"></div><div class="fld"><label>Pagado a (nombre)</label><input class="in l" data-d="n" list="dl-n" value="${esc(draft.n)}" autocomplete="off"></div><div class="fld"><label>Concepto o detalle del gasto</label><input class="in l" data-d="c" list="dl-c" value="${esc(draft.c)}" autocomplete="off"></div><div class="fld two"><div><label>Moneda</label><select class="in l" data-d="m">${opt(C.map(c=>[c,H[c]]),draft.m)}</select></div><div><label>Monto</label><input class="in" data-d="v" data-n="1" inputmode="decimal" placeholder="0" value="${esc(fmt(draft.v))}"></div></div><div class="fld"><label>Forma de pago</label><select class="in l" data-d="fp">${opt([["Efectivo","Efectivo"],["Prex","Prex (tarjeta)"]],draft.fp)}</select></div><label class="chk"><input type="checkbox" data-d="go"${draft.go?" checked":""}> Anotar también en la planilla de gastos</label><button class="btn pri" id="rsave">Guardar recibo N.º ${nextId()}</button></section>`+
+ const row=x=>`<div class="rl${x.x?" x":""}"><span><b>N.º ${esc(x.id)}</b>${x.x?" ANULADO":""} · ${fdate(x.f)} · ${esc(x.n)} · ${H[x.m]} ${fmt(x.v)}</span><button class="btn" data-sel="${esc(x.id)}">Ver</button></div>`;
+ return `<datalist id="dl-n">${uniq(rec.map(x=>x.n))}</datalist><datalist id="dl-c">${uniq(rec.map(x=>x.c))}</datalist>`+
  (r?receipt(r)+(r.x?"":`<div class="acts np"><button class="btn" id="ranot"${r.g?" disabled":""}>${r.g?"Ya anotado en gastos":"Anotar en gastos"}</button><button class="btn" id="ranu">Anular recibo</button></div><div id="anbox" class="banner np" hidden>Para anular el recibo N.º ${esc(r.id)} ingresá tu clave:<br><input id="anpin" class="in" type="password" inputmode="numeric" autocomplete="off" style="max-width:200px;text-align:center"><br><button class="btn" id="anyes">Anular</button><button class="btn" id="anno">Cancelar</button></div>`)+`<p class="foot np">Para imprimirlo tocá Imprimir.</p>`:"")+
- `<section class="card np"><h2>Talonario de ${MES[cur]} 2027</h2>${rl.length?rl.slice().reverse().map(x=>`<div class="rl${x.x?" x":""}"><span><b>N.º ${esc(x.id)}</b>${x.x?" ANULADO":""} · ${fdate(x.f)} · ${esc(x.n)} · ${H[x.m]} ${fmt(x.v)}</span><button class="btn" data-sel="${esc(x.id)}">Ver</button></div>`).join(""):`<p class="foot">No hay recibos en este mes.</p>`}</section>`+(ot.length?`<section class="card np"><h2>Recibos con fecha fuera de 2027</h2>${ot.map(x=>`<div class="rl"><span><b>N.º ${esc(x.id)}</b> · ${fdate(x.f)} · ${esc(x.n)}</span><button class="btn" data-sel="${esc(x.id)}">Ver</button></div>`).join("")}</section>`:"")}
+ `<h2 class="sec np">Nuevo recibo</h2>`+(dict?`<div class="np"><button class="btn" id="mic" type="button">${listening?"⏹ Terminar":"🎤 Hablar para completar"}</button><p class="foot">Decí por ejemplo: pago de luz a UTE, tres mil quinientos pesos, en efectivo.</p></div>`:"")+recForm()+
+ `<div class="np"><label class="chk"><input type="checkbox" data-d="go"${draft.go?" checked":""}> Anotar también en la planilla de gastos</label><button class="btn pri" id="rsave">Guardar recibo N.º ${nextId()}</button></div>`+
+ `<section class="card np"><h2>Talonario de ${MES[cur]} 2027</h2>${rl.length?rl.slice().reverse().map(row).join(""):`<p class="foot">No hay recibos en este mes.</p>`}</section>`+(ot.length?`<section class="card np"><h2>Recibos con fecha fuera de 2027</h2>${ot.map(row).join("")}</section>`:"")}
 async function saveRec(){if(!draft.n.trim()||draft.v==null){st("Completá el nombre y el monto.");return}
  const nx=nextId(),r={f:draft.f,n:draft.n.trim(),c:draft.c.trim(),m:draft.m,v:draft.v,fp:draft.fp};
  const o=Object.assign({id:nx},r);rec.push(o);selRec=nx;draft.n="";draft.c="";draft.v=null;if(draft.go)anotar(o);
  if(!draft.go)await persistRec(o);st("Recibo N.º "+nx+" guardado ✔"+(draft.go?" y anotado en gastos":""));
  render();window.scrollTo(0,0)}
-app.addEventListener("input",e=>{const t=e.target,k=t.dataset.d;if(k)draft[k]=t.type==="checkbox"?t.checked:t.dataset.n?num(t.value):t.value});
+app.addEventListener("input",e=>{const t=e.target,k=t.dataset.d;if(k){draft[k]=t.type==="checkbox"?t.checked:t.dataset.n?num(t.value):t.value;if(k==="v"||k==="m"){const e2=$("son");if(e2)e2.textContent=sonText(draft)}}});
 app.addEventListener("change",e=>{const t=e.target;if(t.dataset.d==="c"){const q=t.value.trim().toLowerCase(),l=rec.slice().reverse().find(x=>!x.x&&x.c.toLowerCase()===q);if(l&&!draft.n&&draft.v==null){draft.n=l.n;draft.m=l.m;draft.v=l.v;draft.fp=l.fp;render()}}});
 app.addEventListener("click",e=>{const t=e.target;if(t.dataset.sel){selRec=t.dataset.sel;render();window.scrollTo(0,0)}else if(t.id==="rsave")saveRec();else if(t.id==="ranot"){const r=rec.find(x=>x.id===selRec);if(r&&!r.g&&!r.x){anotar(r);render()}}else if(t.id==="ranu")$("anbox").hidden=false;else if(t.id==="anno")$("anbox").hidden=true;else if(t.id==="anyes")anular();else if(t.id==="mic")toggleMic()});
 let dict=null,sam=null,said="",listening=false;
 const uniq=a=>[...new Set(a.filter(Boolean))].map(v=>`<option value="${esc(v)}">`).join("");
-const touch=i=>{dirty.add(i);ed[i]=Date.now();clearTimeout(tmr);tmr=setTimeout(save,500)};
+const touch=i=>{dirty.add(i);ed[i]=Date.now();if(db)try{localStorage.setItem("dr_pend_"+i,JSON.stringify(M(+i-1)))}catch(e){}clearTimeout(tmr);tmr=setTimeout(save,500)};
 let edR=0,recBusy=0;
-async function persistRec(r){recBusy++;try{if(db){const d=JSON.parse(JSON.stringify(r));delete d.id;await db.doc("recibos/"+r.id).set(d)}else localStorage.setItem("dr2027rec",JSON.stringify(rec))}catch(e){st("No se pudo guardar el recibo.")}finally{recBusy--;edR=Date.now()}}
+async function persistRec(r){recBusy++;try{if(db){const d=JSON.parse(JSON.stringify(r));delete d.id;await db.doc("recibos/"+r.id).set(d);cacheSet("recibos",r.id,d);try{localStorage.removeItem("dr_pendr_"+r.id)}catch(e){}}else localStorage.setItem("dr2027rec",JSON.stringify(rec))}catch(e){try{localStorage.setItem("dr_pendr_"+r.id,JSON.stringify(r))}catch(x){}st("No se pudo guardar el recibo.")}finally{recBusy--;edR=Date.now()}}
 function anotar(r){const mo=+r.f.slice(5,7),i=(r.f.slice(0,4)==="2027"&&mo>=1&&mo<=12)?mo-1:cur,m=M(i);
  let k=m.gas.findIndex(x=>!x.f&&!x.t&&x.p==null&&x.r==null&&x.d==null);if(k<0){m.gas.push({});k=m.gas.length-1}
  m.gas[k]={f:fdate(r.f).slice(0,5),t:(r.c||"Gasto")+" – "+r.n+" (recibo "+r.id+")",rid:r.id};m.gas[k][r.m]=r.v;
@@ -236,7 +258,7 @@ let dl=null,pend=null;
 const slug=s=>s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
 const inMes=(x,i)=>!!x.f&&x.f.slice(0,7)==="2027-"+mid(i);
 async function bajar(nombre,obj){if(!dl){st("Este equipo no permite descargar. Abrí el programa en un navegador.");return}
- try{await dl.save({filename:nombre,data:JSON.stringify(obj,null,1)});st("Copia descargada ✔")}
+ try{await dl.save({filename:nombre,data:JSON.stringify(obj,null,1)});try{localStorage.setItem("dr_bk",String(Date.now()))}catch(e){}bkNote();st("Copia descargada ✔")}
  catch(e){st(e&&e.code==="declined"?"Descarga cancelada.":e&&e.code==="host_unavailable"?"Esta app no puede guardar archivos. Abrilo en un navegador.":"No se pudo descargar la copia.")}}
 $("bmes").onclick=()=>bajar(`caja-dulce-refugio-2027-${mid(cur)}-${slug(MES[cur])}.json`,{tipo:"mes",mes:mid(cur),datos:M(cur),recibos:rec.filter(x=>inMes(x,cur))});
 $("bano").onclick=()=>bajar("caja-dulce-refugio-2027-completa.json",{tipo:"anio",meses:data,recibos:rec});
@@ -273,6 +295,25 @@ async function sbInit(){if(!SB_URL||!SB_KEY||!window.supabase)return null;
  $("out").hidden=false;$("out").onclick=async()=>{await sb.auth.signOut();location.reload()};
  return adapter(session.user.id)}
 $("prt").onclick=()=>window.print();
+function cacheSet(col,id,obj){try{const k="sbc_"+col,a=JSON.parse(localStorage.getItem(k)||"[]").filter(r=>r.id!==col+"/"+id);a.push({id:col+"/"+id,data:JSON.parse(JSON.stringify(obj))});localStorage.setItem(k,JSON.stringify(a))}catch(e){}}
+function restorePending(){if(!db)return;let n=0;try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);
+ if(k.startsWith("dr_pend_")){const id=k.slice(8);data[id]=norm(JSON.parse(localStorage.getItem(k)));dirty.add(id);ed[id]=Date.now();n++}
+ else if(k.startsWith("dr_pendr_")){const r=JSON.parse(localStorage.getItem(k));if(!rec.some(x=>x.id===r.id))rec.push(r);persistRec(r);n++}}}catch(e){}
+ if(n){st("Se recuperaron cambios que no se habían guardado.");clearTimeout(tmr);tmr=setTimeout(save,1500)}}
+function bkNote(){let t=0;try{t=+localStorage.getItem("dr_bk")||0}catch(e){}const d=t?Math.floor((Date.now()-t)/864e5):null,p=$("bkn");
+ p.textContent=d===null?"Todavía no descargaste ninguna copia en este equipo. Descargá una al cerrar cada mes.":d>30?"Hace "+d+" días que no descargás una copia de seguridad.":"Última copia en este equipo: hace "+d+" día"+(d===1?"":"s")+".";p.style.color=(d===null||d>30)?"var(--warn)":""}
+let ci=[],lastNum=null;try{ci=JSON.parse(localStorage.getItem("dr_calc")||"[]")}catch(e){}
+const csave=()=>{try{localStorage.setItem("dr_calc",JSON.stringify(ci))}catch(e){}};
+function cdraw(){let t=0;$("cl").innerHTML=ci.map((x,i)=>{t+=x.v;return `<div class="ci"><span>${i+1}. ${esc(x.t)||"&nbsp;"}</span><span>${x.v<0?"− ":"+ "}${fmt(Math.abs(x.v))} <button class="btn" data-ci="${i}" style="padding:2px 8px">✕</button></span></div>`}).join("")||"<p class='foot'>Escribí un número y tocá Sumar o Restar. Cada número queda en la lista para que lo revises.</p>";
+ t=r2(t);$("ctot").textContent=fmt(t);return t}
+const cadd=g=>{const v=num($("cin").value);if(v===null)return;ci.push({t:$("cnote").value.trim(),v:g*v});$("cin").value="";$("cnote").value="";csave();cdraw();$("cin").focus()};
+$("calcb").onclick=()=>{$("calc").hidden=!$("calc").hidden;cdraw()};
+$("cplus").onclick=()=>cadd(1);$("cminus").onclick=()=>cadd(-1);$("cclose").onclick=()=>{$("calc").hidden=true};
+$("cclear").onclick=()=>{ci=[];csave();cdraw()};
+$("cin").onkeydown=e=>{if(e.key==="Enter")cadd(1)};
+$("cl").onclick=e=>{const i=e.target.dataset.ci;if(i!==undefined){ci.splice(+i,1);csave();cdraw()}};
+$("cuse").onclick=()=>{const t=cdraw();if(lastNum&&document.contains(lastNum)){lastNum.value=fmt(t);lastNum.dispatchEvent(new Event("input",{bubbles:true}));lastNum.dispatchEvent(new Event("change",{bubbles:true}));st("Total puesto en la casilla ✔")}else{$("calc").hidden=true;st("Tocá la casilla donde va el total y después abrí la sumadora otra vez. La lista queda guardada.")}};
+document.addEventListener("focusin",e=>{const t=e.target;if(t.dataset&&t.dataset.n&&(t.dataset.k||t.dataset.d))lastNum=t});
 $("mes").innerHTML=MES.map((x,i)=>`<option value="${i}">${x} 2027</option>`).join("");
 $("mes").onchange=e=>{cur=+e.target.value;render()};
 document.querySelectorAll(".tabs button").forEach(b=>b.onclick=()=>{tab=b.dataset.tab;render()});
@@ -283,7 +324,7 @@ $("no").onclick=()=>{$("ask").hidden=true};
 render();
 (async()=>{
  try{db=await sbInit();isOwner=!!db}catch(e){st("No se pudo conectar con la base de datos.")}
- await loadPin();showGate();initVoice();if(db){const t=setTimeout(()=>st("No se puede conectar todavía. Los datos pueden no estar al día."),10000);
+ await loadPin();showGate();initVoice();restorePending();bkNote();if(db){const t=setTimeout(()=>st("No se puede conectar todavía. Los datos pueden no estar al día."),10000);
   db.collection("months").onSnapshot(s=>{clearTimeout(t);
    s.docs.forEach(d=>{if(!dirty.has(d.id)&&!saving&&Date.now()-(ed[d.id]||0)>4000)data[d.id]=norm(d.data())});
    if(app.contains(document.activeElement)&&document.activeElement.tagName==="INPUT")updateCalc();else render();

@@ -1,5 +1,5 @@
 // Subí el número de versión cada vez que cambies index.html
-const CACHE_NAME = "caja-v1";
+const CACHE_NAME = "caja-v2";
 const ASSETS = ["./", "index.html", "manifest.json", "icon-192.png", "icon-512.png"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE_NAME).then(c => c.addAll(ASSETS)));
